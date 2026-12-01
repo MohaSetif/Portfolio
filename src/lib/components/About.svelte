@@ -3,7 +3,7 @@
   import gsap from "gsap";
   import { ScrollTrigger } from "gsap/ScrollTrigger";
   import { Globe, MapPin, Shield, Code2, Languages } from "lucide-svelte";
-  import my_pic from "../img/profile_pic.png";
+  import my_pic from "../img/portrait.jpg";
 
   interface LanguageItem {
     name: string;
@@ -52,7 +52,7 @@
   ];
 
   const profileFacts = [
-    { icon: MapPin, label: "Based In", value: "Padua, Italy · Budapest, Hungary" },
+    { icon: MapPin, label: "Based In", value: "Budapest, Hungary" },
     { icon: Globe, label: "Origin", value: "Sétif, Algeria (Algerian)" },
     { icon: Shield, label: "Security", value: "Int'l Cybersecurity & Systems" },
     { icon: Code2, label: "Engineering", value: "Full-Stack Web & Mobile" },

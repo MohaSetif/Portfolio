@@ -228,6 +228,13 @@
       speed: 80,
       colors: '#ff6c37,#ff9b82,#ffc1b0',
       noFocus: false
+    },
+    git: {
+      activeColor: '#f05032',
+      gap: 4,
+      speed: 80,
+      colors: '#f05032,#f97316,#fb923c',
+      noFocus: false
     }
   } as const;
 

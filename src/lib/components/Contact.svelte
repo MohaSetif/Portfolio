@@ -147,7 +147,7 @@
               </div>
               <div>
                 <p class="font-mono text-[10px] uppercase tracking-wider text-white/40">Location</p>
-                <p class="text-sm text-white/90">Padua, Italy · Budapest, Hungary</p>
+                <p class="text-sm text-white/90">Budapest, Hungary</p>
               </div>
             </div>
           </div>

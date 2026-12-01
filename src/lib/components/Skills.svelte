@@ -18,6 +18,7 @@
   import Docker from "../img/docker-mark-blue.png";
   import Postman from "../img/postman.png";
   import Fastapi from "../img/fastapi.png";
+  import git from "../img/git-icon-logo.png"
 
   import outline_Typescript from "../img/typescript - outline.png";
   import outline_Javascript from "../img/javascript - outline.png";
@@ -33,6 +34,7 @@
   import outline_Docker from "../img/docker - outline.png";
   import outline_Postman from "../img/postman - outline.png";
   import outline_Fastapi from "../img/fastapi - outline.png";
+  import outline_git from "../img/git - outline.png";
   import PixelCard from "./PixelCard.svelte";
 
   type ToolCategory = "All" | "Frontend" | "Backend & API" | "Data & DevOps";
@@ -54,7 +56,8 @@
       | "sceneBuilder"
       | "docker"
       | "postman"
-      | "fastapi";
+      | "fastapi"
+      | "git";
     alt: string;
     category: Exclude<ToolCategory, "All">;
   }
@@ -74,6 +77,7 @@
     { src: Bootstrap, color: "bootstrap", outlineSrc: outline_Bootstrap, alt: "Bootstrap", category: "Frontend" },
     { src: Java, color: "java", outlineSrc: outline_Java, alt: "Java", category: "Backend & API" },
     { src: pgsql, color: "pgsql", outlineSrc: outline_pgsql, alt: "PostgreSQL", category: "Data & DevOps" },
+    { src: git, color: "git", outlineSrc: outline_git, alt: "Git", category: "Data & DevOps" },
     { src: scene_builder, color: "sceneBuilder", outlineSrc: outline_scene_builder, alt: "Scene Builder", category: "Frontend" },
     { src: Docker, color: "docker", outlineSrc: outline_Docker, alt: "Docker", category: "Data & DevOps" },
     { src: Postman, color: "postman", outlineSrc: outline_Postman, alt: "Postman", category: "Backend & API" },

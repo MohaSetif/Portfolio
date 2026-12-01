@@ -65,14 +65,14 @@
       <span class="text-white/20">|</span>
       <span class="inline-flex items-center gap-1.5 text-xs font-mono text-white/70">
         <MapPin class="w-3.5 h-3.5 text-indigo-400" />
-        Padua, Italy · Budapest, Hungary
+        Budapest, Hungary
       </span>
     </div>
 
     <!-- Eyebrow -->
     <p class="section-eyebrow mb-4 text-indigo-300/90 flex items-center gap-2">
       <ShieldCheck class="w-4 h-4 text-indigo-400" />
-      Cybersecurity Specialist &amp; Full-Stack Engineer
+      Cybersecurity Specialist &amp; Full-Stack Developer
     </p>
 
     <!-- Display Name & Headline -->

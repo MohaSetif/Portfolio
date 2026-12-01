@@ -312,10 +312,6 @@
               <!-- Bespoke AI Risk Visual -->
               <div class="w-full h-full p-6 flex flex-col justify-between bg-gradient-to-br from-[#120914] via-[#0a0b16] to-[#050508]">
                 <div class="flex items-center justify-between">
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/30 font-mono text-[10px] text-rose-300">
-                    <ShieldAlert class="w-3.5 h-3.5" />
-                    AI Threat &amp; Governance
-                  </span>
                   <span class="font-mono text-[10px] text-white/40">EU AI ACT</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2.5 my-auto">
@@ -330,10 +326,6 @@
               <!-- Bespoke Healthcare Coordination Visual -->
               <div class="w-full h-full p-6 flex flex-col justify-between bg-gradient-to-br from-[#16090d] via-[#0b0b12] to-[#050508]">
                 <div class="flex items-center justify-between">
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-500/15 border border-red-400/30 font-mono text-[10px] text-red-300">
-                    <HeartPulse class="w-3.5 h-3.5" />
-                    Donor Network
-                  </span>
                   <span class="font-mono text-[10px] text-white/40">FULL-STACK</span>
                 </div>
                 <div class="flex items-center gap-3 my-auto">
