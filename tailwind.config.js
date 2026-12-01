@@ -4,8 +4,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        heading: ["'Barlow'", "sans-serif"],
+        heading: ["'Space Grotesk'", "'Barlow'", "sans-serif"],
         body: ["'Barlow'", "sans-serif"],
+        mono: ["'JetBrains Mono'", "monospace"],
       }
     },
   },

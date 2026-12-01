@@ -1,127 +1,115 @@
 <script lang="ts">
-  import logo from "../img/khalil logo color (2).png";
-  import "../css/navbar.css";
   import { onMount } from "svelte";
+  import { Menu, X } from "lucide-svelte";
+  import logo from "../img/khalil logo color (2).png";
+
+  let scrolled = false;
+  let mobileOpen = false;
+  let activeSection = "home";
+
+  const navItems = [
+    { id: "home", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "experience", label: "Journey" },
+    { id: "skills", label: "Skills" },
+    { id: "works", label: "Projects" },
+    { id: "credentials", label: "Awards" },
+    { id: "contact", label: "Contact" },
+  ];
+
+  function closeMobile() {
+    mobileOpen = false;
+  }
 
   onMount(() => {
-    const navbar = document.querySelector(".nav");
-    window.addEventListener("scroll", () => {
-      navbar?.classList.toggle("scrolled", window.scrollY > 50);
-    });
+    const handleScroll = () => {
+      scrolled = window.scrollY > 40;
+      const scrollPos = window.scrollY + 180;
+
+      for (let i = navItems.length - 1; i >= 0; i--) {
+        const el = document.getElementById(navItems[i].id);
+        if (el && el.offsetTop <= scrollPos) {
+          activeSection = navItems[i].id;
+          break;
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
   });
 </script>
 
-<div class="nav">
-  <input type="checkbox" id="nav-check" />
+<header class="fixed top-4 left-0 right-0 z-[999] px-4 flex justify-center pointer-events-none">
+  <nav
+    class={`pointer-events-auto flex items-center justify-between gap-4 px-4 sm:px-5 h-14 rounded-full transition-all duration-500 w-full max-w-3xl border ${
+      scrolled
+        ? "bg-[#0a0b12]/80 backdrop-blur-2xl border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
+        : "bg-[#0a0b12]/45 backdrop-blur-xl border-white/10"
+    }`}
+  >
+    <!-- Brand -->
+    <a href="#home" class="flex items-center gap-2.5 shrink-0 group">
+      <img src={logo} alt="MKB Logo" class="w-5 h-5 object-contain transition-transform duration-300 group-hover:scale-110" />
+      <span class="font-mono text-xs tracking-[0.2em] uppercase text-white/80 hidden sm:inline">
+        MKB<span class="text-indigo-400">.</span>
+      </span>
+    </a>
 
-  <div class="nav-header">
-    <img src={logo} alt="logo" class="logo_img" />
+    <!-- Desktop Links -->
+    <div class="hidden md:flex items-center gap-1">
+      {#each navItems as item}
+        <a
+          href={`#${item.id}`}
+          class={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-300 ${
+            activeSection === item.id
+              ? "bg-white/10 text-white border border-white/15"
+              : "text-white/55 hover:text-white hover:bg-white/[0.04] border border-transparent"
+          }`}
+        >
+          {item.label}
+        </a>
+      {/each}
+    </div>
+
+    <!-- Desktop CTA -->
+    <a
+      href="#contact"
+      class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#050508] text-xs font-semibold hover:bg-white/90 transition-colors shrink-0"
+    >
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+      Hire / Connect
+    </a>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      type="button"
+      aria-label="Toggle navigation"
+      on:click={() => (mobileOpen = !mobileOpen)}
+      class="md:hidden p-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+    >
+      {#if mobileOpen}
+        <X class="w-5 h-5" />
+      {:else}
+        <Menu class="w-5 h-5" />
+      {/if}
+    </button>
+  </nav>
+</header>
+
+<!-- Mobile Drawer -->
+{#if mobileOpen}
+  <div class="fixed inset-0 z-[998] md:hidden bg-[#050508]/95 backdrop-blur-2xl flex flex-col items-center justify-center gap-6 px-6">
+    {#each navItems as item, idx}
+      <a
+        href={`#${item.id}`}
+        on:click={closeMobile}
+        class="flex items-center gap-3 text-2xl font-heading font-medium text-white/80 hover:text-white transition-colors"
+      >
+        <span class="font-mono text-xs text-indigo-400">0{idx + 1}</span>
+        <span>{item.label}</span>
+      </a>
+    {/each}
   </div>
-
-  <div class="nav-btn">
-    <label for="nav-check" class="hamburger">
-      <span></span>
-      <span></span>
-      <span></span>
-    </label>
-  </div>
-
-  <div class="nav-links">
-    <!-- Close Button -->
-    <label for="nav-check" class="close-btn group">
-      <svg
-        class="w-10 h-10 transition-transform duration-300 group-hover:rotate-90"
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        ><g
-          fill="none"
-          stroke="currentColor"
-          stroke-dasharray="16"
-          stroke-dashoffset="16"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          ><path d="M7 7l10 10"
-            ><animate
-              fill="freeze"
-              attributeName="stroke-dashoffset"
-              dur="0.4s"
-              values="16;0"
-            /></path
-          ><path d="M17 7l-10 10"
-            ><animate
-              fill="freeze"
-              attributeName="stroke-dashoffset"
-              begin="0.4s"
-              dur="0.4s"
-              values="16;0"
-            /></path
-          ></g
-        ></svg
-      >
-    </label>
-
-    <a href="#home" class="nav-link">
-      <svg viewBox="0 0 24 24"
-        ><path
-          fill="currentColor"
-          d="M3 13h1v7c0 1.103.897 2 2 2h12c1.103 0 2-.897 2-2v-7h1a1 1 0 0 0 .707-1.707l-9-9a1 1 0 0 0-1.414 0l-9 9A1 1 0 0 0 3 13m7 7v-5h4v5zm2-15.586l6 6V15l.001 5H16v-5c0-1.103-.897-2-2-2h-4c-1.103 0-2 .897-2 2v5H6v-9.586z"
-        /></svg
-      >
-      <span class="label_display">Home</span>
-    </a>
-
-    <a href="#about" class="nav-link">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        ><path
-          fill="currentColor"
-          d="M12 6c1.1 0 2 .9 2 2s-.9 2-2 2s-2-.9-2-2s.9-2 2-2m0 10c2.7 0 5.8 1.29 6 2H6c.23-.72 3.31-2 6-2m0-12C9.79 4 8 5.79 8 8s1.79 4 4 4s4-1.79 4-4s-1.79-4-4-4m0 10c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"
-        /></svg
-      >
-      <span class="label_display">About Me</span>
-    </a>
-
-    <a href="#skills" class="nav-link">
-      <svg viewBox="0 0 24 24"
-        ><g
-          fill="none"
-          stroke="currentColor"
-          stroke-linecap="round"
-          stroke-width="2"
-          ><path stroke-linejoin="round" d="m7 8l-4 4l4 4" /><path
-            d="m10.5 18l3-12"
-          /><path stroke-linejoin="round" d="m17 8l4 4l-4 4" /></g
-        ></svg
-      >
-      <span class="label_display">Skills</span>
-    </a>
-
-    <a href="#works" class="nav-link">
-      <svg viewBox="0 0 24 24"
-        ><path
-          fill="currentColor"
-          d="M19 6.5h-3v-1a3 3 0 0 0-3-3h-2a3 3 0 0 0-3 3v1H5a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-9a3 3 0 0 0-3-3m-9-1a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1h-4Zm10 13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5.05h3v1.05a1 1 0 0 0 2 0v-1.05h6v1.05a1 1 0 0 0 2 0v-1.05h3Zm0-7H4v-2a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1Z"
-        /></svg
-      >
-      <span class="label_display">Projects</span>
-    </a>
-
-    <a href="#contact" class="nav-link">
-      <svg viewBox="0 0 24 24"
-        ><path
-          fill="none"
-          stroke="currentColor"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="m7 9l3.75 3a2 2 0 0 0 2.5 0L17 9m4 8V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2"
-        /></svg
-      >
-      <span class="label_display">Contact</span>
-    </a>
-  </div>
-</div>
+{/if}

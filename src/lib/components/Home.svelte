@@ -1,17 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { ArrowUpRight, ArrowDown } from "lucide-svelte";
+  import { ArrowUpRight, ArrowDown, ShieldCheck, MapPin } from "lucide-svelte";
   import Hls from "hls.js";
-
-  import "../css/home.css";
-
-  let width: number = 0;
-  let lightSpread: number;
-
-  onMount(() => {
-    width = window.innerWidth;
-    window.onresize = () => width = window.innerWidth;
-  });
 
   let videoElement: HTMLVideoElement;
 
@@ -24,15 +14,25 @@
       const hls = new Hls();
       hls.loadSource(src);
       hls.attachMedia(videoElement);
-      
+
       return () => hls.destroy();
     } else if (videoElement.canPlayType("application/vnd.apple.mpegurl")) {
       videoElement.src = src;
     }
   });
+
+  const highlights = [
+    { label: "Academic Focus", value: "2× MSc Cybersecurity + UniPD ICT" },
+    { label: "Core Stack", value: "Laravel · Svelte · React · Python" },
+    { label: "Security Domain", value: "Linux Hardening · Log Analysis · AI Risk" },
+    { label: "Languages", value: "Arabic · English C1 · French B2" },
+  ];
 </script>
 
-<section class="relative h-screen w-full py-32 px-6 md:px-16 lg:px-24 text-center overflow-hidden">
+<section
+  id="home"
+  class="relative min-h-screen w-full flex flex-col justify-between pt-32 pb-12 px-5 sm:px-8 lg:px-16 overflow-hidden bg-[#050508]"
+>
   <!-- Background HLS Video -->
   <video
     bind:this={videoElement}
@@ -40,84 +40,86 @@
     loop
     muted
     playsinline
-    class="absolute inset-0 w-full h-full object-cover z-0"
+    class="absolute inset-0 w-full h-full object-cover z-0 opacity-45"
   ></video>
 
-  <!-- Top fade -->
+  <!-- Subtle Grid & Atmospheric Vignettes -->
+  <div class="absolute inset-0 bg-grid-subtle opacity-60 z-[1] pointer-events-none"></div>
   <div
-    class="absolute top-0 left-0 right-0 z-[1] pointer-events-none"
-    style="height: 700px; background: linear-gradient(to bottom, black, transparent);"
+    class="absolute inset-0 z-[1] pointer-events-none"
+    style="background: radial-gradient(circle at 50% 35%, rgba(99, 102, 241, 0.14) 0%, rgba(5, 5, 8, 0.72) 55%, #050508 100%);"
   ></div>
-  <!-- Bottom fade -->
   <div
-    class="absolute bottom-0 left-0 right-0 z-[1] pointer-events-none"
-    style="height: 200px; background: linear-gradient(to top, black, transparent);"
+    class="absolute bottom-0 left-0 right-0 h-44 z-[1] pointer-events-none"
+    style="background: linear-gradient(to top, #050508, transparent);"
   ></div>
 
-  <!-- Content -->
-  <div class="relative mt-20 z-10">
-    <h2 class="text-5xl md:text-6xl lg:text-7xl font-heading italic text-white tracking-tight leading-[0.85] max-w-3xl mx-auto mb-4">
-      Your next project starts here.
-    </h2>
-    <p class="text-white/60 font-body font-light text-sm md:text-base max-w-xl mx-auto mb-8">
-      Let's have a talk together. Creativity is the key. No commitment, no pressure. Just possibilities.
+  <!-- Main Hero Centerpiece -->
+  <div class="relative z-10 max-w-5xl mx-auto w-full my-auto text-center flex flex-col items-center">
+    <!-- Location & Status Pill -->
+    <div class="inline-flex flex-wrap items-center justify-center gap-2.5 px-4 py-1.5 rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-xl mb-8">
+      <span class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        Available for Opportunities
+      </span>
+      <span class="text-white/20">|</span>
+      <span class="inline-flex items-center gap-1.5 text-xs font-mono text-white/70">
+        <MapPin class="w-3.5 h-3.5 text-indigo-400" />
+        Padua, Italy · Budapest, Hungary
+      </span>
+    </div>
+
+    <!-- Eyebrow -->
+    <p class="section-eyebrow mb-4 text-indigo-300/90 flex items-center gap-2">
+      <ShieldCheck class="w-4 h-4 text-indigo-400" />
+      Cybersecurity Specialist &amp; Full-Stack Engineer
     </p>
-    <div class="flex items-center justify-center gap-6">
-      <a href="#contact" class="liquid-glass-strong rounded-full px-6 py-3 text-sm font-medium text-white flex items-center gap-2 hover:bg-white/10 transition-all font-body">
-        Send a Mail
-        <ArrowUpRight class="h-5 w-5" />
+
+    <!-- Display Name & Headline -->
+    <h1 class="font-heading text-4xl sm:text-6xl lg:text-[4.5rem] font-bold tracking-tight text-white leading-[1.03] mb-6">
+      Mohamed Khalil
+      <span class="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-sky-300 to-emerald-300">
+        Bourouba
+      </span>
+    </h1>
+
+    <!-- Bio Lead -->
+    <p class="text-base sm:text-lg lg:text-xl text-white/70 font-light max-w-2xl mx-auto leading-relaxed mb-10">
+      Master's graduate in International Cybersecurity Studies &amp; Cybersecurity, currently pursuing ICT for Internet and Multimedia at the University of Padua. I bridge resilient security architecture with full-stack &amp; mobile engineering.
+    </p>
+
+    <!-- Action Buttons -->
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <a
+        href="#works"
+        class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#050508] text-sm font-semibold hover:bg-indigo-50 transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.18)]"
+      >
+        Explore Selected Work
+        <ArrowDown class="w-4 h-4" />
       </a>
-      <a href="#about" class="bg-white text-black rounded-full px-6 py-3 text-sm font-medium flex items-center gap-2 hover:bg-white/90 transition-colors font-body">
-        About me
-        <ArrowDown class="h-4 w-4" />
+      <a
+        href="#contact"
+        class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full liquid-glass-strong text-white text-sm font-medium hover:bg-white/10 transition-all duration-300"
+      >
+        Get in Touch
+        <ArrowUpRight class="w-4 h-4 text-indigo-300" />
       </a>
     </div>
   </div>
+
+  <!-- Bottom Telemetry Strip -->
+  <div class="relative z-10 max-w-6xl mx-auto w-full mt-14">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      {#each highlights as item}
+        <div class="surface-card rounded-2xl px-5 py-4 text-left transition-colors duration-300 hover:border-white/20">
+          <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-white/40 mb-1">
+            {item.label}
+          </p>
+          <p class="text-sm font-medium text-white/90 truncate">
+            {item.value}
+          </p>
+        </div>
+      {/each}
+    </div>
+  </div>
 </section>
-
-<!--
-<script lang=ts>
-  import LightRays from './LightRays.svelte';
-  import "../css/home.css";
-  import { onMount } from 'svelte';
-
-  let width: number = 0;
-  let lightSpread: number;
-
-  onMount(() => {
-    width = window.innerWidth;
-    window.onresize = () => width = window.innerWidth;
-  });
-
-  $: lightSpread = width <= 768 ? 8 : 4;
-  
-</script>
-
-
-<section class="relative h-screen w-full overflow-hidden">
-
-  <div class="absolute inset-0 z-0">
-    <LightRays
-      raysOrigin="top-center"
-      raysColor="#A287C9"
-      raysSpeed={2}
-      lightSpread={lightSpread}
-      rayLength={1}
-      followMouse={true}
-      mouseInfluence={0.1}
-      noiseAmount={0.1}
-      distortion={0.05}
-      className="custom-rays"
-    />
-  </div>
-
-
-  <div class="relative z-10 flex items-center justify-center h-full px-4">
-    <h1 class="text-white font-bold text-center 
-               text-3xl sm:text-4xl md:text-5xl lg:text-6xl 
-               leading-snug sm:leading-snug md:leading-tight lg:leading-tight 
-               max-w-6xl">
-      Cybersecurity Enthusiast, Innovative Developer, and Designer Creating Distinct Web Experiences
-    </h1>
-  </div>
-</section> -->
