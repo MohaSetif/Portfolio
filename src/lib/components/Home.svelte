@@ -1,7 +1,8 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { ArrowUpRight, ArrowDown, ShieldCheck, MapPin } from "lucide-svelte";
+  import { ArrowUpRight, ArrowDown, ShieldCheck, MapPin, Download } from "lucide-svelte";
   import Hls from "hls.js";
+  import { cvUrl, cvDownloadName } from "../cv";
 
   let videoElement: HTMLVideoElement;
 
@@ -104,6 +105,16 @@
         Get in Touch
         <ArrowUpRight class="w-4 h-4 text-indigo-300" />
       </a>
+      {#if cvUrl}
+        <a
+          href={cvUrl}
+          download={cvDownloadName}
+          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-indigo-400/30 bg-indigo-500/10 text-indigo-200 text-sm font-medium hover:bg-indigo-500/20 hover:border-indigo-400/50 transition-all duration-300"
+        >
+          <Download class="w-4 h-4 text-indigo-300" />
+          Download CV
+        </a>
+      {/if}
     </div>
   </div>
 

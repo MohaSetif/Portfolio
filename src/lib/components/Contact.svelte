@@ -3,8 +3,9 @@
   import { onMount } from "svelte";
   import gsap from "gsap";
   import { ScrollTrigger } from "gsap/ScrollTrigger";
-  import { Mail, Phone, MapPin, Copy, Check, Send, ArrowUpRight } from "lucide-svelte";
+  import { Mail, Phone, MapPin, Copy, Check, Send, ArrowUpRight, Download } from "lucide-svelte";
   import White_logo from "../img/khalil logo white (2).png";
+  import { cvUrl, cvDownloadName } from "../cv";
 
   let sendername = "";
   let subject = "";
@@ -173,6 +174,16 @@
             GitHub
             <ArrowUpRight class="w-3.5 h-3.5" />
           </a>
+          {#if cvUrl}
+            <a
+              href={cvUrl}
+              download={cvDownloadName}
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-xs font-medium text-indigo-200 hover:bg-indigo-500/25 hover:border-indigo-400/50 transition-colors"
+            >
+              <Download class="w-3.5 h-3.5" />
+              Download CV
+            </a>
+          {/if}
         </div>
       </div>
 
